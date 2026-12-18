@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار الموسوعة الحديثية</title>
+<style>
+  :root{--bg:#0f1f18;--panel:#163026;--line:#2a4a3b;--gold:#d7b56d;--txt:#eaf3ee;--muted:#9fbcad;--ok:#2ecc71;--bad:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8;padding:16px;padding:16px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  h1{font-size:19px;color:var(--gold);margin:4px 0 2px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .row{display:flex;gap:8px;margin-bottom:14px}
+  input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c1a14;color:var(--txt);font-size:16px}
+  button{padding:12px 18px;border:0;border-radius:12px;background:var(--gold);color:#19261e;font-weight:800;font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+  .card h2{font-size:15px;margin:0 0 8px}
+  .pill{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;display:inline-block;margin-bottom:8px}
+  .pill.ok{background:rgba(46,204,113,.18);color:var(--ok)}
+  .pill.bad{background:rgba(255,107,107,.18);color:var(--bad)}
+  .pill.wait{background:rgba(215,181,109,.18);color:var(--gold)}
+  .kv{font-size:13.5px;color:var(--muted);margin:4px 0}
+  .kv b{color:var(--txt)}
+  .htext{font-size:15.5px;color:var(--txt);margin:6px 0}
+  .deg{display:inline-block;background:#0c1a14;border:1px solid var(--line);border-radius:8px;padding:5px 12px;margin-top:4px;color:var(--gold);font-weight:800;font-size:16px}
+  .deg.bad{color:var(--bad)}
+  pre{white-space:pre-wrap;word-break:break-word;background:#0b1712;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;color:#bfe0cf;max-height:220px;overflow:auto;margin:8px 0 0;direction:ltr;text-align:left}
+  hr{border:0;border-top:1px dashed var(--line);margin:10px 0}
+</style>
+</head>
+<body>
+  <h1>🔎 اختبار الموسوعة الحديثية (hadeethenc)</h1>
+  <div class="sub">افتحها بكروم على https، ادوس «ابدأ»، وصوّرلي النتيجة كلها.</div>
+  <div class="row">
+    <input id="q" value="الصدق" autocomplete="off">
+    <button id="go">ابدأ</button>
+  </div>
+  <div id="out"></div>
+
+<script>
+const out=document.getElementById('out');
+const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').replace(/\s+/g,' ').trim();};
+const API='https://hadeethenc.com/api/v1';
+
+async function jget(url){
+  const r=await fetch(url,{cache:'no-store'});
+  const txt=await r.text();
+  let j=null; try{ j=JSON.parse(txt); }catch(_){}
+  return {status:r.status, j, txt};
+}
+
+document.getElementById('go').addEventListener('click', async ()=>{
+  out.innerHTML='<div class="card"><span class="pill wait">جاري البحث…</span></div>';
+  const q=(document.getElementById('q').value||'').trim()||'الصدق';
+  let h='';
+
+  // 1) البحث
+  let search;
+  try{
+    search=await jget(API+'/hadeeths/search?language=ar&search='+encodeURIComponent(q)+'&page=1&per_page=5');
+  }catch(e){
+    out.innerHTML='<div class="card"><span class="pill bad">فشل الاتصال بالموسوعة</span>'
+      +'<div class="kv">النوع: <b>'+esc(e.name)+'</b> — '+esc(e.message)+'</div>'
+      +'<div class="kv">لو كتب «Failed to fetch» يبقى الموقع مش بيسمح بالاتصال (CORS) — نقوللك ساعتها.</div></div>';
+    return;
+  }
+  const list=(search.j && (search.j.data||search.j.hadeeths))||[];
+  h+='<div class="card"><span class="pill '+(list.length?'ok':'bad')+'">'+(list.length?'الاتصال شغّال ✔ — في نتائج':'اتصل بس مفيش نتائج')+'</span>'
+    +'<div class="kv">HTTP: <b>'+search.status+'</b> · عدد النتائج: <b>'+list.length+'</b></div></div>';
+
+  if(!list.length){
+    h+='<div class="card"><h2>الرد الخام</h2><pre>'+esc((search.txt||'').slice(0,700))+'</pre></div>';
+    out.innerHTML=h; return;
+  }
+
+  // 2) تفاصيل أول حديث (فيه الحكم)
+  const id=list[0].id;
+  let one;
+  try{ one=await jget(API+'/hadeeths/one?language=ar&id='+encodeURIComponent(id)); }
+  catch(e){ h+='<div class="card"><span class="pill bad">فشل جلب تفاصيل الحديث</span><div class="kv">'+esc(e.message)+'</div></div>'; out.innerHTML=h; return; }
+  const o=one.j||{};
+  const text=strip(o.hadeeth||list[0].title);
+  const grade=o.grade||'';
+  const attr=strip(o.attribution||'');
+  const expl=strip(o.explanation||'');
+
+  h+='<div class="card"><span class="pill '+(grade?'ok':'bad')+'">'+(grade?'الحكم ظاهر ✔':'مفيش حكم')+'</span>';
+  h+='<h2>أول حديث</h2>';
+  h+='<div class="htext">'+esc(text.slice(0,240))+(text.length>240?'…':'')+'</div>';
+  h+='<div class="kv">الحكم (الدرجة): </div><div class="deg'+(grade?'':' bad')+'">'+(grade?esc(grade):'❌ مفيش')+'</div>';
+  if(attr) h+='<div class="kv" style="margin-top:8px">المصدر/القائل: <b>'+esc(attr.slice(0,120))+'</b></div>';
+  if(expl) h+='<div class="kv">الشرح (مختصر): '+esc(expl.slice(0,160))+'…</div>';
+  h+='</div>';
+
+  // 3) باقي النتائج
+  h+='<div class="card"><h2>نتائج البحث ('+list.length+')</h2>';
+  list.forEach((it,i)=>{ h+='<div class="kv">'+(i+1)+'. '+esc(strip(it.title).slice(0,90))+'</div>'; });
+  h+='</div>';
+
+  // 4) خام للتأكيد
+  h+='<div class="card"><h2>🔬 خام تفاصيل الحديث (للتأكيد)</h2><pre>'+esc((one.txt||'').slice(0,600))+'</pre></div>';
+
+  out.innerHTML=h;
+});
+</script>
+</body>
+</html>
