@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار بحث الدرر</title>
+<style>
+  :root{--bg:#0f1f18;--panel:#163026;--line:#2a4a3b;--gold:#d7b56d;--txt:#eaf3ee;--muted:#9fbcad;--ok:#2ecc71;--bad:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;padding:16px;padding:16px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  h1{font-size:20px;color:var(--gold);margin:4px 0 2px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .row{display:flex;gap:8px;margin-bottom:14px}
+  input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c1a14;color:var(--txt);font-size:16px}
+  button{padding:12px 16px;border:0;border-radius:12px;background:var(--gold);color:#19261e;font-weight:800;font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+  .card h2{font-size:15px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .pill{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px}
+  .pill.ok{background:rgba(46,204,113,.18);color:var(--ok)}
+  .pill.bad{background:rgba(255,107,107,.18);color:var(--bad)}
+  .pill.wait{background:rgba(215,181,109,.18);color:var(--gold)}
+  .kv{font-size:13px;color:var(--muted);margin:3px 0}
+  .kv b{color:var(--txt)}
+  .deg{display:inline-block;background:#0c1a14;border:1px solid var(--line);border-radius:8px;padding:3px 9px;margin-top:4px;color:var(--gold);font-weight:700}
+  pre{white-space:pre-wrap;word-break:break-word;background:#0b1712;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11.5px;color:#bfe0cf;max-height:240px;overflow:auto;margin:8px 0 0}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .foot{color:var(--muted);font-size:12px;margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+  <h1>🔎 اختبار بحث موسوعة الدرر</h1>
+  <div class="sub">افتح الصفحة دي بجوجل كروم، ادوس «ابدأ الاختبار»، وبعدين صوّرلي الشاشة كلها.</div>
+  <div class="row">
+    <input id="q" value="الصدق منجاة" autocomplete="off">
+    <button id="go">ابدأ الاختبار</button>
+  </div>
+  <div id="out"></div>
+  <div class="foot">كل اختبار بيجرّب طريقة وصول مختلفة لنفس بيانات الدرر</div>
+
+<script>
+const out = document.getElementById('out');
+const esc = s => (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+// استخراج زي ما التطبيق بيعمل بالظبط
+function parseDorarHTML(html){
+  const doc = new DOMParser().parseFromString(html,'text/html');
+  const nodes = doc.querySelectorAll('.hadith');
+  const items = [];
+  nodes.forEach(node=>{
+    const info = node.querySelector('.hadith-info');
+    const clone = node.cloneNode(true);
+    const ci = clone.querySelector('.hadith-info'); if(ci) ci.remove();
+    const text = (clone.textContent||'').replace(/\s+/g,' ').trim();
+    const grab = lbl=>{ let v=''; if(info) info.querySelectorAll('.info-subtitle').forEach(s=>{ if(s.textContent.indexOf(lbl)>=0){ const p=s.parentElement; v=(p?p.textContent:'').replace(s.textContent,'').trim(); } }); return v; };
+    const deg = grab('خلاصة حكم')||grab('الدرجة')||'';
+    items.push({text, rawi:grab('الراوي'), mohadith:grab('المحدث'), src:grab('المصدر'), deg,
+      infoText:(info?info.textContent.replace(/\s+/g,' ').trim():'')});
+  });
+  return {count:nodes.length, items};
+}
+
+function card(title){
+  const c = document.createElement('div'); c.className='card';
+  c.innerHTML = '<h2>'+title+' <span class="pill wait" data-pill>شغّال…</span></h2><div data-body></div>';
+  out.appendChild(c);
+  return {
+    pill:(cls,txt)=>{const p=c.querySelector('[data-pill]');p.className='pill '+cls;p.textContent=txt;},
+    body:(h)=>{c.querySelector('[data-body]').innerHTML=h;}
+  };
+}
+
+function showParsed(res, rawHtml){
+  let h='';
+  h += '<div class="kv">عدد الأحاديث المقروءة (<b>.hadith</b>): <b>'+res.count+'</b></div>';
+  if(res.items[0]){
+    const o=res.items[0];
+    h += '<div class="kv">أول حديث: '+esc(o.text.slice(0,120))+'…</div>';
+    h += '<div class="kv">الراوي: <b>'+esc(o.rawi||'—')+'</b> · المحدّث: <b>'+esc(o.mohadith||'—')+'</b></div>';
+    h += '<div class="kv">الحكم المستخرَج: </div>';
+    h += '<div class="deg">'+(o.deg?esc(o.deg):'❌ مفيش حكم!')+'</div>';
+    if(!o.deg && o.infoText){ h += '<div class="hint">نص صندوق المعلومات الخام (عشان نشوف شكله):</div><pre>'+esc(o.infoText.slice(0,400))+'</pre>'; }
+  } else {
+    h += '<div class="kv" style="color:var(--bad)">مفيش عناصر <b>.hadith</b> في الرد — يبقى الدرر غيّروا شكل الصفحة.</div>';
+  }
+  if(rawHtml!==undefined){ h += '<div class="hint">بداية الـ HTML الخام من الدرر:</div><pre>'+esc((rawHtml||'(فاضي)').slice(0,900))+'</pre>'; }
+  return h;
+}
+
+// 1) اتصال مباشر بالدرر
+async function testDirect(q){
+  const c = card('① اتصال مباشر بالدرر (زي التطبيق دلوقتي)');
+  try{
+    const r = await fetch('https://dorar.net/dorar_api.json?skey='+encodeURIComponent(q),{cache:'no-store'});
+    const j = await r.json();
+    const html = (j && j.ahadith && j.ahadith.result) || '';
+    const res = parseDorarHTML(html);
+    if(res.count>0 && res.items[0] && res.items[0].deg){ c.pill('ok','نجح ✔ والحكم ظاهر'); }
+    else if(res.count>0){ c.pill('bad','وصل بس الحكم مش ظاهر'); }
+    else { c.pill('bad','وصل بس مفيش نتائج'); }
+    c.body('<div class="kv">HTTP: <b>'+r.status+'</b></div>'+showParsed(res, html));
+  }catch(e){
+    c.pill('bad','فشل الاتصال');
+    c.body('<div class="kv" style="color:var(--bad)">النوع: <b>'+esc(e.name)+'</b></div><div class="kv">الرسالة: '+esc(e.message)+'</div><div class="hint">لو كتب "Failed to fetch" غالبًا <b>CORS</b> — الدرر مش بيسمح للاتصال من بره الموقع.</div>');
+  }
+}
+
+// 2) عبر بروكسي CORS
+async function testProxy(q){
+  const c = card('② عبر بروكسي (لو المباشر مرفوض بـ CORS)');
+  try{
+    const target = 'https://dorar.net/dorar_api.json?skey='+encodeURIComponent(q);
+    const r = await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(target),{cache:'no-store'});
+    const txt = await r.text();
+    let j={}; try{ j=JSON.parse(txt); }catch(_){}
+    const html = (j && j.ahadith && j.ahadith.result) || '';
+    const res = parseDorarHTML(html);
+    if(res.count>0 && res.items[0] && res.items[0].deg){ c.pill('ok','نجح ✔ والحكم ظاهر'); }
+    else if(res.count>0){ c.pill('bad','وصل بس الحكم مش ظاهر'); }
+    else { c.pill('bad','وصل بس مفيش نتائج'); }
+    c.body('<div class="kv">HTTP: <b>'+r.status+'</b></div>'+showParsed(res, html));
+  }catch(e){
+    c.pill('bad','فشل');
+    c.body('<div class="kv" style="color:var(--bad)">النوع: <b>'+esc(e.name)+'</b> — '+esc(e.message)+'</div>');
+  }
+}
+
+// 3) واجهة JSON مفتوحة (hadith-api)
+async function testJsonApi(q){
+  const c = card('③ واجهة JSON مفتوحة للدرر (hadith-api)');
+  try{
+    const r = await fetch('https://dorar-hadith-api.vercel.app/v1/site/hadith/search?value='+encodeURIComponent(q),{cache:'no-store'});
+    const j = await r.json();
+    const arr = (j && j.data) || [];
+    const o = arr[0] || null;
+    if(o && (o.grade||o.hadith)){ c.pill('ok','نجح ✔'); }
+    else { c.pill('bad','رد غير متوقع'); }
+    let h = '<div class="kv">HTTP: <b>'+r.status+'</b> · عدد النتائج: <b>'+arr.length+'</b></div>';
+    if(o){
+      h += '<div class="kv">أول حديث: '+esc((o.hadith||'').slice(0,120))+'…</div>';
+      h += '<div class="kv">الراوي: <b>'+esc(o.rawi||'—')+'</b> · المحدّث: <b>'+esc(o.mohdith||o.mohaddith||'—')+'</b></div>';
+      h += '<div class="deg">'+(o.grade?esc(o.grade):'❌ مفيش حكم')+'</div>';
+    } else {
+      h += '<pre>'+esc(JSON.stringify(j).slice(0,600))+'</pre>';
+    }
+    c.body(h);
+  }catch(e){
+    c.pill('bad','فشل');
+    c.body('<div class="kv" style="color:var(--bad)">النوع: <b>'+esc(e.name)+'</b> — '+esc(e.message)+'</div>');
+  }
+}
+
+document.getElementById('go').addEventListener('click', async ()=>{
+  out.innerHTML='';
+  const q = (document.getElementById('q').value||'').trim() || 'الصدق';
+  await testDirect(q);
+  await testProxy(q);
+  await testJsonApi(q);
+});
+</script>
+</body>
+</html>
