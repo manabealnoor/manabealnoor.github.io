@@ -1,5 +1,5 @@
 /* مملكة الذكر — service worker (PWA) */
-const CACHE = 'molk-dhikr-v1';
+const CACHE = 'molk-dhikr-v2';
 
 /* الهيكل الأساسي اللي يتخزن وقت التثبيت عشان التطبيق يفتح أوفلاين */
 const SHELL = [

@@ -86,6 +86,9 @@
 .hmap-ro:active{background:none;border-color:transparent}
 .hbadge.sanad{color:#8a6a18;background:#f7f1dd;border-color:#d4af37;animation:sanadglow 2.6s ease-in-out infinite}
 @keyframes sanadglow{0%,100%{box-shadow:0 0 4px rgba(212,175,55,.35)}50%{box-shadow:0 0 13px rgba(212,175,55,.8)}}
+.card.hc .hbadge{max-width:100%;white-space:normal;line-height:1.5;height:auto}
+.hcard-acts{display:flex;flex-wrap:nowrap;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--gilt-line)}
+.hcard-acts .btn{flex:1 1 0;min-width:0;padding:9px 3px;font-size:11.5px;white-space:nowrap;border:1.5px solid rgba(230,203,132,.55);background:rgba(230,203,132,.08)}
 .door-grades{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;gap:5px;text-align:center;padding:16px 12px;margin-top:4px}
 .dmapt2{display:block;font-family:var(--font-display);font-weight:400;color:var(--gold);font-size:clamp(18px,5.4vw,26px);line-height:1.3;white-space:nowrap;text-shadow:0 0 14px rgba(217,190,124,.55),0 0 2px rgba(255,240,200,.75);background:linear-gradient(100deg,#c9a34a 0%,#e7cc82 32%,#fff6d8 50%,#e7cc82 68%,#c9a34a 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:dmapshine 4.4s ease-in-out infinite alternate}
 .gtxt{margin:0 0 10px;font-size:14px;line-height:1.9;color:var(--on-dark)}
@@ -125,6 +128,10 @@
 /* تمييز حالة النت في الأبواب */
 .hnet{white-space:nowrap;font-weight:700}
 .hnet.off{color:#9ad9b4}.hnet.on{color:#e8c879}
+.onnet{font-weight:800;background:linear-gradient(100deg,#d4af37 0%,#d4af37 38%,#fff6d8 50%,#d4af37 62%,#d4af37 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:htxshine 4.8s linear infinite}
+.hmap-panel{position:relative}
+.hmap-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;--ec:230,200,120;background:conic-gradient(from var(--edge),transparent 0 74%,rgba(var(--ec),.12) 80%,rgba(var(--ec),.85) 88%,rgba(var(--ec),.12) 94%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:drop-shadow(0 0 3px rgba(var(--ec),.7));animation:edge 8s linear infinite}
+@media (prefers-reduced-motion:reduce){.hmap-panel::after{animation:none;opacity:.5}}
 /* كارت تعريفي صغير */
 .hintro{font-family:var(--font-text);font-size:calc(13.5px*var(--ts,1));line-height:1.85;text-align:center;padding:10px 14px;border:1px solid var(--gilt-line);border-radius:14px;margin-bottom:12px;opacity:.92}
 /* تكبير الشرح مع حجم الخط */
@@ -480,7 +487,7 @@ u.ul{text-decoration:underline;text-decoration-color:var(--gold,#c9a95b);text-de
 .qwhole{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;padding-inline:10px}
 .qwhole input{accent-color:var(--emerald)}
 .qnum{width:34px;height:34px;flex:none;display:grid;place-items:center;font-size:13px;color:var(--brass);background:var(--brass-soft);border-radius:50%;font-variant-numeric:tabular-nums}
-.qcount{margin:0;color:var(--muted);font-size:13px}
+.qcount{margin:0;color:var(--muted);font-size:14.5px}.qcount::before{content:"نتيجة البحث : ";color:var(--muted);font-weight:600}
 .qr{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;cursor:pointer}
 .qr:first-of-type{border-radius:18px 18px 0 0} .qr:last-of-type{border-radius:0 0 18px 18px;border-bottom:0}
 #qres .qr{border-inline:1px solid var(--line)} #qres .qr:first-of-type{border-top:1px solid var(--line)} #qres .qr:last-of-type{border-bottom:1px solid var(--line)}
@@ -492,7 +499,7 @@ u.ul{text-decoration:underline;text-decoration-color:var(--gold,#c9a95b);text-de
 .qrt mark{background:none;color:#084d26;font-weight:800;text-decoration:underline;text-decoration-color:#c9a34a;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-skip-ink:none}
 :root:not([data-theme="light"]) .qrt mark{color:#2bbd6a;text-decoration-color:#e7cc82}
 :root[data-theme="dark"] .qrt mark{color:#2bbd6a;text-decoration-color:#e7cc82}
-.qcount b{color:var(--ink);font-size:16px;font-family:var(--font-text)}
+.qcount b{color:var(--ink);font-size:18px;font-family:var(--font-text)}
 .qreshead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .qreshead .btn{font-size:13.5px;padding:7px 14px}
 .qtx,.mushaf,.qbasm{font-family:"KFGQPC Hafs","Amiri Quran","Amiri",serif}
@@ -571,11 +578,11 @@ u.ul{text-decoration:underline;text-decoration-color:var(--gold,#c9a95b);text-de
 .splash.out{opacity:0;pointer-events:none}
 .logo{width:164px;height:206px;border-radius:34px;border:2px solid var(--gold);background:#1A4134;box-shadow:0 0 0 10px rgba(255,255,255,.03),0 0 60px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .logo svg{width:62px;height:62px}
-.logo span{font-family:var(--font-display);font-size:27px;line-height:1.3;white-space:nowrap}
-.logo .zad{font-style:normal;font-family:var(--font-display);font-size:38px;line-height:1.1;color:var(--on-dark);margin-top:8px;padding-top:6px;border-top:1px solid rgba(217,190,124,.4);width:60%}
+.logo span{font-family:var(--font-display);font-size:30px;line-height:1.3;white-space:nowrap}
+.logo .zad{font-style:normal;font-family:var(--font-display);font-size:27px;line-height:1.1;color:var(--on-dark);margin-top:8px;padding-top:6px;border-top:1px solid rgba(217,190,124,.4);white-space:nowrap;width:auto;padding-left:14px;padding-right:14px}
 /* «مملكة الذكر» and «زاد» glow, with a light that keeps passing over them */
 .logo span,.logo .zad{background:linear-gradient(105deg,#D9BE7C 0 38%,#FFF4CF 47%,#FFFDF2 50%,#FFF4CF 53%,#D9BE7C 62% 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 6px rgba(255,226,140,.45));animation:logoshine 2.6s linear infinite}
+  filter:drop-shadow(0 0 6px rgba(255,226,140,.45));animation:logoshine 2.6s ease-in-out infinite alternate}
 
 .logo .zad{background-image:linear-gradient(105deg,#F6EBCF 0 38%,#FFF8E0 47%,#FFFFFF 50%,#FFF8E0 53%,#F6EBCF 62% 100%);animation-delay:-.8s}
 @keyframes logoshine{from{background-position:130% 0}to{background-position:-130% 0}}
@@ -959,7 +966,7 @@ mark.zhl{background:rgba(217,190,124,.45);color:inherit;border-radius:3px;paddin
 
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="اضغط للدخول">
   <button class="sp-sound" id="spSound" aria-label="التلاوة" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.2 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-  <div class="logo"><svg viewBox="0 0 64 64" fill="none" stroke="#D9BE7C" stroke-width="2"><circle cx="32" cy="9" r="3.5" fill="#D9BE7C"/><circle cx="46" cy="14" r="3.5" fill="#D9BE7C"/><circle cx="53" cy="27" r="3.5" fill="#D9BE7C"/><circle cx="51" cy="41" r="3.5" fill="#D9BE7C"/><circle cx="13" cy="41" r="3.5" fill="#D9BE7C"/><circle cx="11" cy="27" r="3.5" fill="#D9BE7C"/><circle cx="18" cy="14" r="3.5" fill="#D9BE7C"/><path d="M42 50a12 12 0 1 1-6-14 9 9 0 1 0 6 14z" fill="#D9BE7C" stroke="none"/></svg><span>مملكة الذِّكر</span><em class="zad">زاد</em></div>
+  <div class="logo"><svg viewBox="0 0 64 64" fill="none" stroke="#D9BE7C" stroke-width="2"><circle cx="32" cy="9" r="3.5" fill="#D9BE7C"/><circle cx="46" cy="14" r="3.5" fill="#D9BE7C"/><circle cx="53" cy="27" r="3.5" fill="#D9BE7C"/><circle cx="51" cy="41" r="3.5" fill="#D9BE7C"/><circle cx="13" cy="41" r="3.5" fill="#D9BE7C"/><circle cx="11" cy="27" r="3.5" fill="#D9BE7C"/><circle cx="18" cy="14" r="3.5" fill="#D9BE7C"/><path d="M42 50a12 12 0 1 1-6-14 9 9 0 1 0 6 14z" fill="#D9BE7C" stroke="none"/></svg><span>مملكة الذِّكر</span><em class="zad">زاد ومداد</em></div>
   <div class="motto"><p class="sub">حصن المسلم</p><p class="tag">حصن بذي العزة والجبروت<br>واعتصام برب الملكوت</p></div>
   <p class="ay">﴿فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي وَلَا تَكۡفُرُونِ﴾</p><p class="ref">[البقرة: ١٥٢]</p>
   <div class="sig"><p>أعدَّه من فضلِ العليم</p><p>مُحمَّد المسكين... ترابُ نعلِ الصَّالحين</p><p>مُحمَّد احمد حسانين.. M.A.H</p><p>ذي النون.</p></div>
@@ -1028,6 +1035,13 @@ const DATA = {
           "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾",
           "count": 3,
           "src": "رواه أبو داود والترمذي"
+        },
+        {
+          "id": 26,
+          "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+          "count": 3,
+          "note": "من أذكار التحصين من كل شر",
+          "src": "رواه مسلم، والتثليث عند الترمذي وأحمد"
         },
         {
           "id": 5,
@@ -1133,6 +1147,13 @@ const DATA = {
           "count": 100,
           "note": "أو عشر مرات، أو مرة واحدة عند الكسل",
           "src": "رواه البخاري ومسلم، والمرة الواحدة عند أبي داود"
+        },
+        {
+          "id": 25,
+          "text": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "count": 10,
+          "note": "أو مرة واحدة عند الكسل",
+          "src": "رواه أحمد والنسائي في الكبرى"
         },
         {
           "id": 21,
@@ -2226,6 +2247,8 @@ function back(){
   { const ns=document.getElementById('nsheet'); if (ns && !ns.hidden) return closeNotif(); }
   { const ss=document.getElementById('ssheet'); if (ss && !ss.hidden) return closeShare(); }
   { const zs=document.getElementById('zsheet'); if (zs && !zs.hidden){ zs.hidden = true; return; } }
+  { const hs=document.getElementById('hsheet'); if (hs && hs.classList.contains('on')){ hs.classList.remove('on'); return; } }
+  { const qs=document.getElementById('qsheet'); if (qs && qs.classList.contains('on')){ qs.classList.remove('on'); return; } }
   if (route.chapter) return go({v:'section', id:route.id});
   if (route.id==='quran' && !route.sura && ((route.q||'').trim() || (route.tab && route.tab!=='index'))){ route.q=''; return go({v:'section', id:'quran', q:'', tab:'index'}); }
   if (route.id==='quran' && route.sura){ const f = route.from||{}; go({v:'section', id:'quran', q:f.q, qw:f.qw, tab:f.tab}); if (f.y) requestAnimationFrame(()=>window.scrollTo(0,f.y)); return; }
@@ -4827,7 +4850,7 @@ function hDeg(o){
     if (/جيد/.test(d)) return {label:'جَيِّد', cls:'hasan'};
     if (/صحيح/.test(d)) return {label:'صَحِيح', cls:'sahih'};
     if (/مرسل|منقطع|معضل/.test(d)) return {label:'لا يَثْبُت', cls:'neutral'};
-    return {label: raw.replace(/[\[\]]/g,'').trim().slice(0,18)||'—', cls:'neutral'};
+    return {label: raw.replace(/[\[\]]/g,'').trim()||'—', cls:'neutral'};
   }
   if (/موضوع|مكذوب|كذب|مختلق/.test(d)) return {label:'مَوْضُوع', cls:'mawdoo'};
   if (/باطل/.test(d)) return {label:'بَاطِل', cls:'batil'};
@@ -4864,7 +4887,8 @@ function hHi(disp, terms){
 }
 function hResCard(o, terms){ const dg=hDeg(o), star=hfav[o.key]?' <span class="qstar">★</span>':'';
   const body = terms ? hHi(hShort(o.h), terms) : esc(hShort(o.h));
-  return '<article class="card hc" data-htap="'+esc(o.key)+'"><span class="hbadge '+dg.cls+'">'+esc(dg.label)+'</span>'+star+'<div class="tx hbody">'+body+'</div>'+hTakhrij(o)+'</article>';
+  return '<article class="card hc" data-htap="'+esc(o.key)+'"><span class="hbadge '+dg.cls+'">'+esc(dg.label)+'</span>'+star+'<div class="tx hbody">'+body+'</div>'+hTakhrij(o)
+    + '<div class="hcard-acts"><button class="btn" data-hcard="fav" data-hk="'+esc(o.key)+'">'+(hfav[o.key]?'★ مفضلة':'☆ مفضلة')+'</button><button class="btn" data-hcard="share" data-hk="'+esc(o.key)+'">⧉ نسخ ومشاركة</button><button class="btn" data-hcard="sharh" data-hk="'+esc(o.key)+'">📖 شرح الحديث</button></div></article>';
 }
 function hadithView(){
   if (!window.HAD){ loadHadith(); return bar('الأحاديث النبوية الشريفة') + '<div class="empty">جاري فتح قاعدة الأحاديث…</div>'; }
@@ -4891,7 +4915,7 @@ function hHub(){
     + '<button class="rowb" data-ch="fav"><span class="dot"></span><b>⭐ المفضلة</b><small>'+(nf?ar(nf):'')+'</small><span class="chev">←</span></button>'
     + '<button class="rowb" data-ch="notes"><span class="dot"></span><b>✍️ خواطري</b><small>'+(nn?ar(nn):'')+'</small><span class="chev">←</span></button>'
     + '</div>'
-    + '<p class="qsrc">المصدر: الموسوعة الحديثية — الدرر السنية (dorar.net). الشرح والموسوعة الكاملة يُجلبان بالإنترنت.</p>'
+    + '<p class="qsrc">المصدر: الموسوعة الحديثية — الدرر السنية (dorar.net). الشرح والموسوعة الكاملة <span class="onnet">من الإنترنت (أونلاين)</span>.</p>'
     + '</div>';
 }
 function hSearchView(online){
@@ -4956,9 +4980,10 @@ function hDegListView(){
 function hMapRowOn(cls,lbl,mean){ return '<div class="hmap-r hmap-ro"><span class="hbadge '+cls+'">'+lbl+'</span><span class="d">'+mean+'</span></div>'; }
 function hMapView(){
   return bar('<small class="bsub">الأحاديث النبوية</small>خريطة درجات الحديث', sizeBtns()) + '<div class="pad">'
-    + '<div class="hmaphd"><b>خريطة ألوان درجات صحة الحديث</b><small>معنى كل درجة باختصار من علم مصطلح الحديث</small><span class="hshine" aria-hidden="true"></span></div>'
-    + '<div class="hmaptip"><span class="hmaptip-t">اضغط على اللون يظهر لك كل الأحاديث التي تندرج تحت خلاصة حكم المحدث — في القاعدة المحمّلة بدون إنترنت.</span><span class="hshine" aria-hidden="true"></span></div>'
-    + '<div class="hmap-lbl"><b>بحث في درجة حكم صحة الحديث</b><span class="hmap-tag off">أوفلاين</span><span class="hshine" aria-hidden="true"></span></div>'
+    + '<div class="hmaphd"><b>خريطة ألوان درجات صحة الحديث</b><small>معنى كل درجة باختصار من علم مصطلح الحديث</small></div>'
+    + '<button class="door door-grades" data-ch="grades"><span class="dmapc"><b class="dmapt2">شرح أحكام الدرجات</b><small class="dmaps">الفرق بين حكم السند وحكم المتن ومعاني الألفاظ</small></span></button>'
+    + '<div class="hmaptip"><span class="hmaptip-t">اضغط على اللون يظهر لك كل الأحاديث التي تندرج تحت خلاصة حكم المحدث — في القاعدة المحمّلة بدون إنترنت (الصحيحان والضعيف المنتشر).</span></div>'
+    + '<div class="hmap-lbl"><b>بحث في درجة حكم صحة الحديث</b><span class="hmap-tag off">أوفلاين</span></div>'
     + '<div class="panel hmap-panel"><div class="hmap">'
     + hMapRow('sahih','صَحِيح','ما اتّصل سنده بنقل العدل الضابط عن مثله، بلا شذوذ ولا علّة — أعلى درجات القبول.')
     + hMapRow('moallaq','مُعَلَّق','ما حُذف من أول إسناده راوٍ فأكثر؛ وما علّقه البخاري بصيغة الجزم فهو صحيح ثابت.')
@@ -4967,8 +4992,8 @@ function hMapView(){
     + hMapRow('monkar','مُنْكَر','ما رواه الضعيف مخالفًا للثقات، أو تفرّد بما لا يُحتمل تفرّده به.')
     + hMapRow('batil','بَاطِل','اشتدّ ضعفه ولم يثبت، وقد يُطلق بمعنى المكذوب.')
     + hMapRow('mawdoo','مَوْضُوع','مكذوب مُختلَق نُسب للنبي ﷺ زورًا؛ شرّ الضعيف، ولا تحلّ روايته إلا لبيان وضعه.')
-    + '</div><span class="hshine" aria-hidden="true"></span></div>'
-    + '<div class="hmap-lbl"><b>بحث في درجة حكم صحة الحديث — الموسوعة الكاملة</b><span class="hmap-tag on">أونلاين</span><span class="hshine" aria-hidden="true"></span></div>'
+    + '</div></div>'
+    + '<div class="hmap-lbl"><b>بحث في درجة حكم صحة الحديث — الموسوعة الكاملة</b><span class="hmap-tag on">أونلاين</span></div>'
     + '<div class="panel hmap-panel"><div class="hmap">'
     + hMapRowOn('hasan','حَسَن','كالصحيح لكن في ضبط بعض رواته خِفّة؛ مقبول يُحتجّ به.')
     + hMapRowOn('hasan','حَسَن صَحِيح','اجتمع فيه وصفا الحسن والصحة؛ رُوي بإسنادين أو ارتقى بثقة رجاله.')
@@ -4977,25 +5002,23 @@ function hMapView(){
     + hMapRowOn('sanad','إِسْنَادُه صَحِيح','حكمٌ على صحة السند لا المتن؛ قد يبقى فيه شذوذ أو علة.')
     + hMapRowOn('sanad','رِجَالُه ثِقَات','رواته كلهم عدول ضابطون، لكنه ليس حكمًا نهائيًا على الحديث.')
     + hMapRowOn('sanad','رِجَالُه رِجَالُ الصَّحِيح','رواته من رجال البخاري ومسلم.')
-    + '</div><span class="hshine" aria-hidden="true"></span></div>'
-    + '<button class="door door-grades" data-ch="grades"><span class="dmapc"><b class="dmapt2">شرح أحكام الدرجات</b><small class="dmaps">الفرق بين حكم السند وحكم المتن ومعاني الألفاظ</small></span><span class="hshine" aria-hidden="true"></span></button>'
-    + '<div class="hmapsrc"><span class="hmapsrc-l">مصدر التعريفات المختصرة</span><p>مقدمة ابن الصلاح، ونُزهة النظر شرح نخبة الفِكَر للحافظ ابن حجر.</p></div>'
+    + '</div></div>'
     + '</div>';
 }
 function hGradeInfoView(){
   return bar('<small class="bsub">الأحاديث النبوية</small>شرح أحكام الدرجات', sizeBtns()) + '<div class="pad">'
-    + '<div class="hmaphd"><b>شرح أحكام الدرجات</b><small>الفرق بين الحكم على السند والحكم على المتن</small><span class="hshine" aria-hidden="true"></span></div>'
-    + '<div class="panel hmap-panel"><h2>قاعدة مهمة</h2><p class="gtxt">قول المحدِّث «<b>إسناده صحيح</b>» أو «<b>رجاله ثقات</b>» حكمٌ على <b>السند</b> فقط، ولا يلزم منه صحة <b>المتن</b>؛ لاحتمال شذوذ أو علّة خفية. أمّا «<b>صحيح</b>» أو «<b>حسن</b>» فحكمٌ على الحديث كلّه.</p><span class="hshine" aria-hidden="true"></span></div>'
+    + '<div class="hmaphd"><b>شرح أحكام الدرجات</b><small>الفرق بين الحكم على السند والحكم على المتن</small></div>'
+    + '<div class="hmapsrc"><span class="hmapsrc-l">مصدر التعريفات المختصرة</span><p>مقدمة ابن الصلاح، ونُزهة النظر شرح نخبة الفِكَر للحافظ ابن حجر.</p></div>'
+    + '<div class="panel hmap-panel"><h2>قاعدة مهمة</h2><p class="gtxt">قول المحدِّث «<b>إسناده صحيح</b>» أو «<b>رجاله ثقات</b>» حكمٌ على <b>السند</b> فقط، ولا يلزم منه صحة <b>المتن</b>؛ لاحتمال شذوذ أو علّة خفية. أمّا «<b>صحيح</b>» أو «<b>حسن</b>» فحكمٌ على الحديث كلّه.</p></div>'
     + '<div class="panel hmap-panel"><h2>ألفاظ القبول</h2>'
     + '<p class="gtxt"><b>حسن:</b> ما سلِم إسناده من متّهم بالكذب، وسلِم من الشذوذ، ورُوي من غير وجه؛ مقبول يُحتجّ به.</p>'
     + '<p class="gtxt"><b>حسن صحيح:</b> وصف اجتمع فيه الحسن والصحة؛ قيل رُوي بإسنادين (حسن وصحيح)، وقيل حسن ارتقى للصحة لثقة رجاله.</p>'
-    + '<p class="gtxt"><b>قويّ / جيّد:</b> ألفاظ قبول قوية؛ «جيّد» يقارب الحسن، و«قويّ» قريب من الصحيح.</p><span class="hshine" aria-hidden="true"></span></div>'
+    + '<p class="gtxt"><b>قويّ / جيّد:</b> ألفاظ قبول قوية؛ «جيّد» يقارب الحسن، و«قويّ» قريب من الصحيح.</p></div>'
     + '<div class="panel hmap-panel"><h2>أحكام على السند فقط</h2>'
     + '<p class="gtxt"><b>إسناده صحيح:</b> صحّ ظاهر السند (عدالة وضبط واتصال)، دون حكم قطعي على المتن.</p>'
     + '<p class="gtxt"><b>رجاله ثقات:</b> كل الرواة عدول ضابطون، لكنه ليس حكمًا نهائيًا؛ قد يكون فيه انقطاع أو تدليس أو علّة.</p>'
-    + '<p class="gtxt"><b>رجاله رجال الصحيح:</b> رواته من رجال البخاري ومسلم.</p><span class="hshine" aria-hidden="true"></span></div>'
-    + '<div class="panel hmap-panel"><h2>الترتيب التنازلي للقبول</h2><p class="gtxt">صحيح ← حسن ← إسناده صحيح ← رجاله ثقات ← رجاله موثوقون.</p><span class="hshine" aria-hidden="true"></span></div>'
-    + '<div class="hmapsrc"><span class="hmapsrc-l">المصادر</span><p>مقدمة ابن الصلاح، ونُزهة النظر شرح نخبة الفِكَر لابن حجر، وإسلام سؤال وجواب.</p></div>'
+    + '<p class="gtxt"><b>رجاله رجال الصحيح:</b> رواته من رجال البخاري ومسلم.</p></div>'
+    + '<div class="panel hmap-panel"><h2>الترتيب التنازلي للقبول</h2><p class="gtxt">صحيح ← حسن ← إسناده صحيح ← رجاله ثقات ← رجاله موثوقون.</p></div>'
     + '</div>';
 }
 function hCfgView(){
@@ -5026,7 +5049,7 @@ function hShowResults(){
     if (hopt.sharhOnly && (tp!=='s' || !HAD.sahih[e[2]][7])) continue;
     if (match(e[0])){ total++; if (out.length<300) out.push(e); } }
   if (!out.length){ box.innerHTML='<div class="empty" style="padding:14px">مفيش نتائج بالخيارات دي، جرّب كلمة تانية أو غيّر خيارات البحث المتقدم.</div>'; return; }
-  const head='<div class="qreshead"><p class="qcount"><b>النتائج ('+ar(total)+')</b>'+(total>out.length?' · معروض أول '+ar(out.length):'')+'</p></div>';
+  const head='<div class="qreshead"><p class="qcount"><b>الأحاديث ('+ar(total)+')</b>'+(total>out.length?' · معروض أول '+ar(out.length):'')+'</p></div>';
   box.innerHTML = head + out.map(r=>hResCard(hGet(r[1],r[2]), terms)).join('');
 }
 function hOnlineSearch(q, box){
@@ -5034,18 +5057,21 @@ function hOnlineSearch(q, box){
   const copyRow='<div class="hsh-link"><button class="btn" data-hdo="copylink" data-url="'+esc(site)+'">⧉ انسخ رابط البحث في الدرر</button></div>';
   if (!navigator.onLine){ box.innerHTML='<div class="hnote-net">🔎 بحث الموسوعة الكاملة محتاج إنترنت — فضلًا فعّل النت وحاول تاني.</div>'+copyRow; return; }
   box.innerHTML='<div class="empty" style="padding:14px">جاري البحث في الموسوعة…</div>';
-  fetch('https://dorar.net/dorar_api.json?skey='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{
+  fetch('https://snowy-scene-62bbzekr-hadith.manabealnoor.workers.dev/?q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{
     const items=[];
     try{
       const html=(j&&j.ahadith&&j.ahadith.result)||'';
       const doc=new DOMParser().parseFromString(html,'text/html');
+      const nrm=s=>(s||'').replace(/\s+/g,' ').trim();
+      const info2f=info=>{ const f={}; let label=null,val=''; info.childNodes.forEach(node=>{ if(node.nodeType===1&&node.classList&&node.classList.contains('info-subtitle')){ if(label!==null)f[label]=nrm(val); label=nrm(node.textContent).replace(/[:：]\s*$/,'').trim(); val=''; } else { val+=node.textContent||''; } }); if(label!==null)f[label]=nrm(val); return f; };
       doc.querySelectorAll('.hadith').forEach(node=>{
-        const info=node.querySelector('.hadith-info');
-        const clone=node.cloneNode(true); const ci=clone.querySelector('.hadith-info'); if(ci) ci.remove();
-        const text=(clone.textContent||'').replace(/\s+/g,' ').trim();
-        const grab=lbl=>{ let v=''; if(info) info.querySelectorAll('.info-subtitle').forEach(s=>{ if(s.textContent.indexOf(lbl)>=0){ const p=s.parentElement; v=(p?p.textContent:'').replace(s.textContent,'').trim(); } }); return v; };
-        const deg=grab('خلاصة حكم')||grab('الدرجة')||'';
-        if (text) items.push({t:'n',h:text,rawi:grab('الراوي'),src:grab('المحدث')||grab('المصدر'),deg,hash:'',sharhId:0,takhrij:'',fake:/ضعيف|موضوع|باطل|منكر|لا يصح/.test(deg)});
+        let info=null,n=node.nextElementSibling;
+        while(n){ if(n.classList&&n.classList.contains('hadith-info')){ info=n; break; } if(n.classList&&n.classList.contains('hadith')) break; n=n.nextElementSibling; }
+        const text=nrm(node.textContent).replace(/^\s*\d+\s*[-\u2013\u2014]\s*/,'');
+        if(!text) return;
+        const f=info?info2f(info):{};
+        const deg=f['خلاصة حكم المحدث']||f['الدرجة']||'';
+        items.push({t:'n',h:text,rawi:f['الراوي']||'',mohadith:f['المحدث']||'',src:f['المصدر']||'',seq:f['الصفحة أو الرقم']||'',deg:deg,hash:'',sharhId:0,takhrij:f['التخريج']||'',fake:/ضعيف|ضعف|موضوع|مكذوب|مختلق|باطل|منكر|لا يصح|لا يثبت|لا أصل|متهم|متروك|كذاب/.test(deg)});
       });
     }catch(_){}
     const nqn=qnorm(q), terms=nqn.split(' ').filter(Boolean), exTerms=qnorm(hopt.exclude||'').split(' ').filter(Boolean);
@@ -5053,7 +5079,7 @@ function hOnlineSearch(q, box){
     const shown=items.filter(o=>{ if(o.fake && !hopt.daif) return false; if(!o.fake && !hopt.sahih) return false; const nt=qnorm(o.h); if(!modeOk(nt)) return false; if(exTerms.length && exTerms.some(w=>nt.indexOf(w)>=0)) return false; return true; });
     if (!shown.length){ box.innerHTML='<div class="hnote-net">تعذّر عرض النتائج هنا (أو استبعدتها الخيارات) — افتح البحث في الدرر مباشرة.</div>'+copyRow; return; }
     const cards=shown.map(o=>{ o.key='N'+hHash(o.h); hNetMap[o.key]=o; return hResCard(o, terms); }).join('');
-    box.innerHTML='<div class="qreshead"><p class="qcount"><b>النتائج ('+ar(shown.length)+')</b></p></div>'+cards+copyRow;
+    box.innerHTML='<div class="qreshead"><p class="qcount"><b>الأحاديث ('+ar(shown.length)+')</b></p></div>'+cards+copyRow;
   }).catch(()=>{ box.innerHTML='<div class="hnote-net">تعذّر الاتصال بالدرر — اتأكد من النت، أو افتح البحث في الدرر.</div>'+copyRow; });
 }
 function hShareText(o){ let t=o.h+'\n'; const bits=[]; if(o.rawi) bits.push('الراوي: '+o.rawi); if(o.deg) bits.push('الدرجة: '+o.deg); if(o.src) bits.push(o.src); if(bits.length) t+=bits.join(' — ')+'\n'; t+='المصدر: الدرر السنية'+(o.hash?' (dorar.net/h/'+o.hash+')':''); return t+SIG('الأحاديث النبوية'); }
@@ -5091,10 +5117,10 @@ function hShowSharh(o, btn){
   if (!navigator.onLine){ el.innerHTML='<p class="qtf-n">الشرح متاح في الموسوعة الحديثية بالدرر — محتاج إنترنت.</p>'+linkRow; return; }
   if (!o.sharhId && !o.hash){ el.innerHTML='<p class="qtf-n">الشرح الكامل متاح في الموسوعة الحديثية بالدرر.</p>'+linkRow; return; }
   el.innerHTML='<p class="qtf-n">جاري تحميل الشرح من الدرر…</p>';
-  const done=txt=>{ el.innerHTML = txt ? '<div class="qtf-h">شرح الحديث — الدرر السنية</div><div class="qtf-t">'+esc(txt)+'</div>'+linkRow : '<p class="qtf-n">الشرح الكامل متاح في الموسوعة الحديثية بالدرر.</p>'+linkRow; };
+  const done=txt=>{ el.innerHTML = txt ? '<div class="qtf-h">شرح الحديث — الدرر السنية</div><div class="qtf-t">'+esc(txt)+'</div><div class="hsh-link"><button class="btn" data-hdo="copysharh">⧉ نسخ الشرح</button></div>'+linkRow : '<p class="qtf-n">الشرح الكامل متاح في الموسوعة الحديثية بالدرر.</p>'+linkRow; };
   if (!o.sharhId){ done(''); return; }
   fetch('https://dorar.net/hadith/sharh/'+o.sharhId).then(r=>r.text()).then(html=>{
-    let txt=''; try{ const doc=new DOMParser().parseFromString(html,'text/html'); const el2=doc.querySelector('.sharh-text,.hadith-sharh,.text-justify'); if(el2) txt=(el2.textContent||'').replace(/\s+/g,' ').trim().slice(0,4000); }catch(_){}
+    let txt=''; try{ const doc=new DOMParser().parseFromString(html,'text/html'); const el2=doc.querySelector('.sharh-text,.hadith-sharh,.text-justify'); if(el2) txt=(el2.textContent||'').replace(/\s+/g,' ').trim(); }catch(_){}
     done(txt);
   }).catch(()=>{ el.innerHTML='<p class="qtf-n">تعذّر تحميل الشرح هنا — افتحه في الدرر مباشرة.</p>'+linkRow; });
 }
@@ -5111,6 +5137,7 @@ function hsheetClick(e){
   if (d==='fav'){ if(hfav[key]) delete hfav[key]; else { hfav[key]=Date.now(); hMetaSet(o); } hSave(); toast(hfav[key]?'اتضافت للمفضلة':'اتشالت من المفضلة'); hsheet(key); return render(); }
   if (d==='share'){ thanks(b); const t=hShareText(o); if(window.Android) setTimeout(()=>qshare(t),1300); else qshare(t); return; }
   if (d==='sharh') return hShowSharh(o, b);
+  if (d==='copysharh'){ const t=(document.querySelector('#hsh .qtf-t')||{}).textContent||''; if(window.Android&&Android.copy){ try{Android.copy(t);}catch(_){} } else { try{ navigator.clipboard&&navigator.clipboard.writeText(t); }catch(_){} } toast('اتنسخ الشرح'); return; }
   if (d==='ncancel'){ hEditKey=null; hEditId=null; return hsheet(key); }
   if (d==='note'){ const ta=document.getElementById('hnote'); const x=(ta&&ta.value||'').trim(); if(!x) return toast('اكتب خاطرتك الأول');
     if (hEditKey===key && hEditId){ const arr=hnotes[key]||[]; const n=arr.find(z=>String(z.id)===String(hEditId)); if(n){ n.x=x; n.t=Date.now(); } hEditKey=null; hEditId=null; hMetaSet(o); hSave(); toast('اتحدّثت الخاطرة'); hsheet(key); return render(); }
@@ -5133,6 +5160,18 @@ function hGlobalClick(e){
   if (cl){ const u=cl.dataset.url||''; if(window.Android&&Android.copy){ try{Android.copy(u);}catch(_){} } else { try{ navigator.clipboard&&navigator.clipboard.writeText(u); }catch(_){} } toast('اتنسخ الرابط'); return; }
   const clr=e.target.closest('#hclr');
   if (clr){ route.q=''; const i=document.getElementById('hq'); if(i){ i.value=''; } const c=document.getElementById('hclr'); if(c) c.hidden=true; hShowResults(); if(i) i.focus(); return; }
+  const hca=e.target.closest('[data-hcard]');
+  if (hca){ e.stopPropagation(); const k=hca.dataset.hk, o=hCur(k); if(!o) return; const act=hca.dataset.hcard;
+    if(act==='fav'){ if(hfav[k]) delete hfav[k]; else { hfav[k]=Date.now(); hMetaSet(o); } hSave(); toast(hfav[k]?'اتضافت للمفضلة':'اتشالت من المفضلة');
+      hca.textContent=hfav[k]?'★ مفضلة':'☆ مفضلة';
+      const card=hca.closest('.card.hc'); if(card){ const badge=card.querySelector('.hbadge'); let st=card.querySelector('.qstar');
+        if(hfav[k]){ if(!st && badge){ st=document.createElement('span'); st.className='qstar'; st.textContent='★'; badge.insertAdjacentElement('afterend',st); } }
+        else if(st){ st.remove(); } }
+      return; }
+    if(act==='copy'){ const t=hShareText(o); if(window.Android&&Android.copy){ try{Android.copy(t);}catch(_){} } else { try{ navigator.clipboard&&navigator.clipboard.writeText(t); }catch(_){} } toast('اتنسخ الحديث'); return; }
+    if(act==='share'){ thanks(hca); const t=hShareText(o); if(window.Android) setTimeout(()=>qshare(t),300); else qshare(t); return; }
+    if(act==='sharh'){ hsheet(k); requestAnimationFrame(()=>{ const sh=document.getElementById('hsheet'); const btn=sh&&sh.querySelector('[data-hdo="sharh"]'); if(btn) hShowSharh(o, btn); }); return; }
+    return; }
   if (route.id==='hadith'){ const tap=e.target.closest('[data-htap]'); if (tap){ hsheet(tap.dataset.htap); } }
 }
 document.addEventListener('click', hGlobalClick, true);
