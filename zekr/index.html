@@ -5119,7 +5119,7 @@ function hShowSharh(o, btn){
   el.innerHTML='<p class="qtf-n">جاري تحميل الشرح من الدرر…</p>';
   const done=txt=>{ el.innerHTML = txt ? '<div class="qtf-h">شرح الحديث — الدرر السنية</div><div class="qtf-t">'+esc(txt)+'</div><div class="hsh-link"><button class="btn" data-hdo="copysharh">⧉ نسخ الشرح</button></div>'+linkRow : '<p class="qtf-n">الشرح الكامل متاح في الموسوعة الحديثية بالدرر.</p>'+linkRow; };
   if (!o.sharhId){ done(''); return; }
-  fetch('https://dorar.net/hadith/sharh/'+o.sharhId).then(r=>r.text()).then(html=>{
+  fetch('https://snowy-scene-62bbzekr-hadith.manabealnoor.workers.dev/?sharh='+encodeURIComponent(o.sharhId)).then(r=>r.text()).then(html=>{
     let txt=''; try{ const doc=new DOMParser().parseFromString(html,'text/html'); const el2=doc.querySelector('.sharh-text,.hadith-sharh,.text-justify'); if(el2) txt=(el2.textContent||'').replace(/\s+/g,' ').trim(); }catch(_){}
     done(txt);
   }).catch(()=>{ el.innerHTML='<p class="qtf-n">تعذّر تحميل الشرح هنا — افتحه في الدرر مباشرة.</p>'+linkRow; });
