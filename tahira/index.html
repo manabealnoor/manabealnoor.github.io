@@ -287,7 +287,7 @@ header{background:rgba(6,40,29,.93) !important}
 .btn,.nav .book,.aya,.triphead,.noticecard,.livecard{position:relative}
 .btn::after,.nav .book::after,.aya::after,.triphead::after,.noticecard::after,.livecard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;pointer-events:none;background:conic-gradient(from var(--lit),transparent 0 60%,#ffffff 75%,#ffe7a0 86%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 5px rgba(255,255,255,.85));animation:litspin 3.2s linear infinite;z-index:4}
 /* ornament stars around headings */
-.o{color:var(--gold2);font-family:var(--serif);font-size:.78em;line-height:1;display:inline-block;animation:starpulse 2.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(238,215,154,.6));vertical-align:middle}
+.o{color:var(--gold2);font-family:var(--sans);font-size:.82em;line-height:1;display:inline-block;animation:starpulse 2.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(238,215,154,.6));vertical-align:middle}
 /* دعوة محبة enlarged */
 .k.dawa{display:inline-flex;align-items:center;justify-content:center;gap:.45em;font-size:clamp(23px,5.6vw,32px);font-weight:800;letter-spacing:0}
 /* premium trip heading card */
@@ -305,6 +305,9 @@ header{background:rgba(6,40,29,.93) !important}
 .hline .gl{width:clamp(28px,10vw,70px)}
 /* gold pulsing heart */
 .gh{color:var(--gold2);display:inline-block;animation:starpulse 2.2s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(238,215,154,.65));font-size:.95em}
+
+.triphead-k{text-align:center;color:var(--gold);font-weight:800;font-size:clamp(18px,4.6vw,24px);letter-spacing:2px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;gap:.5em}
+.triphead h2{margin-top:0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.0/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.0/firebase-firestore-compat.js"></script>
@@ -462,7 +465,8 @@ header{background:rgba(6,40,29,.93) !important}
 <!-- TRIP -->
 <section class="trips" id="trip">
   <div class="wrap">
-    <div class="triphead"><div class="k"><span class="o">۞</span> الرحلة القادمة <span class="o">۞</span></div><h2 class="shiny">رحلة النصف من شعبان</h2><div class="line"></div></div>
+    <div class="triphead-k"><span class="o">۞</span> الرحلة القادمة <span class="o">۞</span></div>
+    <div class="triphead"><h2 class="shiny">رحلة النصف من شعبان</h2><div class="line"></div></div>
     <article class="trip" id="tripcard">
       <div class="top">
         <span class="badge" id="c-badge">رحلة الصعيد وسيدي أبو الحسن الشاذلي</span>
