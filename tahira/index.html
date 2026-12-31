@@ -651,7 +651,9 @@ function applyContent(c){try{
  if(c.notice){var ns=document.getElementById('c-notice-sec');if(ns){if(c.notice.active){ns.style.display='';var nt=document.getElementById('c-noticeTitle');if(nt)nt.textContent=c.notice.title||'تنبيه';var nx=document.getElementById('c-noticeText');if(nx)nx.textContent=c.notice.text||'';}else{ns.style.display='none';}}}
 }catch(e){console.log('apply',e);}}
 (function(){try{if(!(window.firebase&&firebase.firestore))return;var db=firebase.firestore();
- db.collection('site').doc('content').get().then(function(s){if(s.exists)applyContent(s.data());}).catch(function(e){console.log('c',e);});
+ var ISPREV=(location.search.indexOf('preview=1')>=0);var CDOC=ISPREV?'draft':'content';
+ if(ISPREV){var pb=document.createElement('div');pb.textContent='👁️ معاينة — قبل النشر';pb.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#b8923f;color:#fff;text-align:center;font:700 14px Tajawal,sans-serif;padding:7px';document.body.appendChild(pb);document.body.style.paddingTop='34px';}
+ db.collection('site').doc(CDOC).get().then(function(s){if(s.exists)applyContent(s.data());}).catch(function(e){console.log('c',e);});
  db.collection('gallery').orderBy('order').get().then(function(q){var a=[];q.forEach(function(d){if(d.data().data)a.push(d.data().data);});if(a.length)renderGallery(a);}).catch(function(e){console.log('g',e);});
  db.collection('ads').orderBy('order').get().then(function(q){var a=[];q.forEach(function(d){var x=d.data();a.push({title:x.title,text:x.text,img:x.imgData||x.img});});renderAds(a);}).catch(function(e){console.log('ad',e);});
  db.collection('live').orderBy('order').get().then(function(q){var a=[];q.forEach(function(d){if(d.data().data)a.push(d.data().data);});LIVE.photos=a;renderLive(LIVE.active,LIVE.text,LIVE.photos);}).catch(function(e){console.log('lv',e);});
