@@ -74,7 +74,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,22,48,.92);backdrop-f
 @keyframes sweep{0%{left:-45%}22%{left:135%}100%{left:135%}}
 .hero h1{font-size:clamp(32px,7vw,54px);color:var(--gold2);letter-spacing:.5px;text-shadow:0 2px 18px rgba(0,0,0,.4)}
 .hero .sub{font-family:var(--serif);font-size:clamp(19px,4vw,25px);color:var(--cream);margin-top:6px}
-.hero .tag{max-width:620px;margin:16px auto 0;font-size:16.5px;opacity:.9;line-height:2}
+html{overflow-x:hidden}
+.hero .tag{max-width:620px;margin:16px auto 0;font-size:18px;opacity:.92;line-height:2}
 .hero-band{max-width:600px;margin:16px auto 2px;padding:11px 22px;border:1px solid rgba(216,185,104,.5);border-radius:16px;background:linear-gradient(180deg,rgba(216,185,104,.1),rgba(216,185,104,.03));font-family:var(--serif);font-weight:700;font-size:clamp(17.5px,3.8vw,23px);line-height:2;animation:bandglow 3.2s ease-in-out infinite}
 @keyframes bandglow{0%,100%{box-shadow:0 0 0 1px rgba(216,185,104,.2),0 0 10px rgba(216,185,104,.12)}50%{box-shadow:0 0 0 1px var(--gold),0 0 28px rgba(216,185,104,.4)}}
 .hijri{display:inline-block;margin:13px auto 0;padding:5px 16px;border:1px solid rgba(216,185,104,.45);border-radius:999px;background:rgba(216,185,104,.08);color:var(--gold2);font-family:var(--serif);font-size:clamp(15px,3.3vw,18px);letter-spacing:.3px}
@@ -278,6 +279,11 @@ header{background:rgba(6,40,29,.93) !important}
  filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)) drop-shadow(0 0 16px rgba(216,185,104,.3));animation:kcglow 3.4s ease-in-out infinite}
 @keyframes kcglow{0%,100%{filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)) drop-shadow(0 0 10px rgba(216,185,104,.22))}50%{filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)) drop-shadow(0 0 24px rgba(238,215,154,.55))}}
 .kcart span{font-family:var(--serif);font-weight:800;font-size:clamp(19px,4.7vw,25px);line-height:1.15;color:#06281d;letter-spacing:.5px}
+/* traveling light along button edges */
+.btn,.nav .book{position:relative;overflow:visible}
+.edgelight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.75))}
+.edgelight .run{animation:endash 2.6s linear infinite}
+.btn>*,.nav .book>*{position:relative;z-index:1}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.0/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.0/firebase-firestore-compat.js"></script>
@@ -610,5 +616,38 @@ function applyContent(c){try{
 }catch(e){console.log(e);}})();
 
 </script>
+<script>
+(function(){
+ var NS='http://www.w3.org/2000/svg';
+ function build(el){
+  var old=el.querySelector(':scope > .edgelight'); if(old) old.remove();
+  var w=Math.round(el.offsetWidth), ht=Math.round(el.offsetHeight);
+  if(!w||!ht) return;
+  var rx=ht/2, ins=2;
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class','edgelight');
+  svg.setAttribute('viewBox','0 0 '+w+' '+ht);
+  svg.setAttribute('preserveAspectRatio','none');
+  function rect(run,sw,col,dash){
+   var r=document.createElementNS(NS,'rect');
+   r.setAttribute('x',ins); r.setAttribute('y',ins);
+   r.setAttribute('width',w-2*ins); r.setAttribute('height',ht-2*ins);
+   r.setAttribute('rx',Math.max(1,rx-ins)); r.setAttribute('ry',Math.max(1,rx-ins));
+   r.setAttribute('fill','none'); r.setAttribute('stroke',col); r.setAttribute('stroke-width',sw);
+   r.setAttribute('vector-effect','non-scaling-stroke');
+   if(dash){ r.setAttribute('class','run'); r.setAttribute('pathLength','100'); r.setAttribute('stroke-linecap','round'); r.setAttribute('stroke-dasharray','16 84'); }
+   return r;
+  }
+  svg.appendChild(rect(false,2,'rgba(255,255,255,.2)',false));
+  svg.appendChild(rect(true,2.6,'#fff',true));
+  el.insertBefore(svg, el.firstChild);
+ }
+ function all(){ document.querySelectorAll('.btn, .nav .book').forEach(build); }
+ if(document.readyState!=='loading') setTimeout(all,60); else document.addEventListener('DOMContentLoaded',function(){setTimeout(all,60);});
+ window.addEventListener('load',function(){setTimeout(all,120);});
+ var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(all,200);});
+})();
+</script>
+
 </body>
 </html>
