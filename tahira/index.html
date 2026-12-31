@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>الطاهرة البتول للرحلات الدينية</title>
 <meta name="description" content="الطاهرة البتول للرحلات الدينية وسادات آل البيت — رحلات زيارة أولياء الله الصالحين وآل البيت في صعيد مصر. رحلة النصف من شعبان.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -37,7 +40,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,22,48,.92);backdrop-f
 .nav{display:flex;align-items:center;gap:12px;min-height:66px}
 .nav .brand{display:flex;align-items:center;gap:11px;color:var(--cream);flex:0 1 auto;min-width:0}
 .nav .brand img{width:44px;height:44px;border-radius:50%;flex:none;animation:hdrglow 2.8s ease-in-out infinite}
-@keyframes hdrglow{0%,100%{box-shadow:0 0 0 1.5px var(--gold),0 0 7px rgba(216,185,104,.45)}50%{box-shadow:0 0 0 1.5px var(--gold2),0 0 20px rgba(238,215,154,.95),0 0 34px rgba(216,185,104,.5)}}
+@keyframes hdrglow{0%,100%{box-shadow:0 0 0 1.5px var(--gold),0 0 4px rgba(216,185,104,.3)}50%{box-shadow:0 0 0 1.5px var(--gold2),0 0 10px rgba(238,215,154,.5)}}
 .nav .brand span{min-width:0;display:flex;flex-direction:column}
 .nav .brand b{font-family:var(--serif);font-size:19px;color:var(--gold2);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .brand small{display:block;font-size:11px;color:var(--cream);opacity:.75;font-family:var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -51,11 +54,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,22,48,.92);backdrop-f
 .hero::before{content:"";position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d8b968' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M60 10 110 60 60 110 10 60Z'/%3E%3Cpath d='M28 28 92 28 92 92 28 92Z'/%3E%3C/g%3E%3C/svg%3E");background-size:150px}
 .hero>*{position:relative}
 .logowrap{position:relative;width:176px;height:176px;margin:0 auto 18px;display:grid;place-items:center}
-.logowrap::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(238,215,154,.55),rgba(216,185,104,.2) 40%,transparent 68%);filter:blur(5px);animation:halo 3.8s ease-in-out infinite;z-index:0;pointer-events:none}
-@keyframes halo{0%,100%{opacity:.55;transform:scale(.88)}50%{opacity:1;transform:scale(1.14)}}
-.logowrap::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 6%,rgba(238,215,154,.28) 8%,transparent 12% 23%,rgba(238,215,154,.28) 25%,transparent 29% 48%,rgba(238,215,154,.28) 50%,transparent 54% 73%,rgba(238,215,154,.28) 75%,transparent 79%);-webkit-mask:radial-gradient(circle,transparent 46%,#000 52%,transparent 72%);mask:radial-gradient(circle,transparent 46%,#000 52%,transparent 72%);filter:blur(2px);animation:spin 18s linear infinite}
+.logowrap::before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(238,215,154,.28),rgba(216,185,104,.08) 42%,transparent 68%);filter:blur(5px);animation:halo 4s ease-in-out infinite;z-index:0;pointer-events:none}
+@keyframes halo{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.6;transform:scale(1.06)}}
+.logowrap::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;z-index:0;pointer-events:none;opacity:.5;background:conic-gradient(from 0deg,transparent 0 6%,rgba(238,215,154,.14) 8%,transparent 12% 23%,rgba(238,215,154,.14) 25%,transparent 29% 48%,rgba(238,215,154,.14) 50%,transparent 54% 73%,rgba(238,215,154,.14) 75%,transparent 79%);-webkit-mask:radial-gradient(circle,transparent 46%,#000 52%,transparent 72%);mask:radial-gradient(circle,transparent 46%,#000 52%,transparent 72%);filter:blur(2px);animation:spin 22s linear infinite}
 .hero .logo{position:relative;z-index:2;width:146px;height:146px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 14px 40px rgba(0,0,0,.5);animation:glow 3.6s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(216,185,104,.25),0 14px 40px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 2px var(--gold2),0 0 34px rgba(216,185,104,.6),0 14px 40px rgba(0,0,0,.5)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 10px rgba(216,185,104,.18),0 14px 40px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 2px var(--gold2),0 0 20px rgba(216,185,104,.35),0 14px 40px rgba(0,0,0,.5)}}
 /* revolving light ring around the logo */
 .lgring{position:absolute;inset:0;width:176px;height:176px;border-radius:50%;padding:4px;
   background:conic-gradient(from 0deg,transparent 0 58%,rgba(238,215,154,.18) 72%,var(--gold2) 85%,rgba(238,215,154,.18) 93%,transparent 100%);
