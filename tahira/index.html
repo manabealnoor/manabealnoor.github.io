@@ -50,6 +50,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,22,48,.92);backdrop-f
 .hero::before{content:"";position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d8b968' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M60 10 110 60 60 110 10 60Z'/%3E%3Cpath d='M28 28 92 28 92 92 28 92Z'/%3E%3C/g%3E%3C/svg%3E");background-size:150px}
 .hero>*{position:relative}
 .logowrap{position:relative;width:176px;height:176px;margin:0 auto 18px;display:grid;place-items:center}
+.logowrap::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(238,215,154,.4),rgba(216,185,104,.14) 42%,transparent 70%);filter:blur(5px);animation:halo 3.8s ease-in-out infinite;z-index:0;pointer-events:none}
+@keyframes halo{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
 .hero .logo{position:relative;z-index:2;width:146px;height:146px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 14px 40px rgba(0,0,0,.5);animation:glow 3.6s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(216,185,104,.25),0 14px 40px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 2px var(--gold2),0 0 34px rgba(216,185,104,.6),0 14px 40px rgba(0,0,0,.5)}}
 /* revolving light ring around the logo */
@@ -74,7 +76,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,22,48,.92);backdrop-f
 .ornwrap{margin:22px auto 6px;text-align:center}
 .ostar{display:block;font-size:24px;color:var(--gold2);margin-bottom:10px;animation:starpulse 2.4s ease-in-out infinite}
 @keyframes starpulse{0%,100%{text-shadow:0 0 4px rgba(216,185,104,.3);transform:scale(1)}50%{text-shadow:0 0 18px rgba(238,215,154,.95),0 0 32px rgba(216,185,104,.55);transform:scale(1.14)}}
-.ophrase{display:inline-block;font-family:var(--serif);font-weight:700;font-size:clamp(20px,5.2vw,30px);line-height:1.8;
+.ophrase{display:inline-block;font-family:var(--serif);font-weight:800;font-size:clamp(25px,6.6vw,40px);line-height:1.7;
   background:linear-gradient(100deg,#b8923f 0%,#b8923f 38%,#fff6da 50%,#b8923f 62%,#b8923f 100%);
   background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
   filter:drop-shadow(0 0 10px rgba(216,185,104,.35));animation:shimmer 3.4s ease-in-out infinite alternate}
@@ -93,7 +95,7 @@ section{padding:56px 0}
 .shead h2{font-size:clamp(26px,5.5vw,38px);color:var(--navy);margin-top:4px}
 .shead .line{width:64px;height:3px;background:linear-gradient(90deg,var(--gold2),var(--gold-deep));border-radius:3px;margin:14px auto 0}
 /* dazzling shimmer on dark bg (gold -> bright cream -> gold) */
-.shiny{background:linear-gradient(100deg,#b8923f 0%,#b8923f 36%,#fff6da 50%,#b8923f 64%,#b8923f 100%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 12px rgba(216,185,104,.45));animation:shimmer 3.4s ease-in-out infinite alternate}
+.shiny{background:linear-gradient(100deg,#d8a93a 0%,#e8c45e 32%,#fffbe8 50%,#e8c45e 68%,#d8a93a 100%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 14px rgba(238,215,154,.6));animation:shimmer 3s ease-in-out infinite alternate}
 /* dazzling shimmer on light bg (gold -> bright gold -> gold) */
 .shinyd{background:linear-gradient(100deg,#9a7a2e 0%,#9a7a2e 36%,#f2d273 50%,#9a7a2e 64%,#9a7a2e 100%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 6px rgba(184,146,63,.4));animation:shimmer 3.2s ease-in-out infinite alternate}
 .shead .k.shinyd{font-size:clamp(16px,4.4vw,22px);font-weight:800;letter-spacing:2px}
@@ -264,6 +266,17 @@ header{background:rgba(6,40,29,.93) !important}
 .noticecard p{color:#3a2c0c;font-size:15px;line-height:1.9}
 @media(max-width:520px){.livegrid{grid-template-columns:repeat(2,1fr)}}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{opacity:.4;box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+
+/* ornamental gold cartouche for the دعوة محبّة kicker */
+.kcart{position:relative;display:inline-block;margin:6px auto 2px;padding:13px 42px;border-radius:16px;
+  background:linear-gradient(180deg,#f6de8e,#e3c063 48%,#cfa23f);
+  box-shadow:0 0 0 1.5px #8a6a22, inset 0 0 0 2px rgba(255,255,255,.4), 0 10px 26px rgba(0,0,0,.35), 0 0 26px rgba(216,185,104,.45);
+  animation:kcglow 3.2s ease-in-out infinite}
+@keyframes kcglow{0%,100%{box-shadow:0 0 0 1.5px #8a6a22,inset 0 0 0 2px rgba(255,255,255,.4),0 10px 26px rgba(0,0,0,.35),0 0 18px rgba(216,185,104,.3)}50%{box-shadow:0 0 0 1.5px #8a6a22,inset 0 0 0 2px rgba(255,255,255,.5),0 10px 26px rgba(0,0,0,.35),0 0 34px rgba(238,215,154,.7)}}
+.kcart span{font-family:var(--serif);font-weight:800;font-size:clamp(23px,5.8vw,33px);color:#06281d;letter-spacing:1px;position:relative;z-index:1}
+.kcart::before,.kcart::after{content:"";position:absolute;left:6px;right:6px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2720%27%20viewBox%3D%270%200%2028%2020%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23b8923f%27%20stroke-width%3D%271.1%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%2019%20C7%2015%207%207%2014%202%20C21%207%2021%2015%2014%2019%20Z%27%2F%3E%3Cpath%20d%3D%27M14%2017%20L14%205%27%2F%3E%3Cpath%20d%3D%27M11%2014%20L14%206%20L17%2014%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2719%27%20r%3D%271.3%27%20fill%3D%27%23b8923f%27%2F%3E%3C%2Fsvg%3E") repeat-x;background-size:28px 20px;opacity:.95}
+.kcart::before{top:-17px}
+.kcart::after{bottom:-17px;transform:scaleY(-1)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.0/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.0/firebase-firestore-compat.js"></script>
@@ -346,7 +359,7 @@ header{background:rgba(6,40,29,.93) !important}
 <!-- INVITATION -->
 <section class="invite stars">
   <div class="wrap">
-    <div class="shead"><div class="k">دعوة محبّة</div><h2 class="shiny">ليس إعلان... بل إذعان</h2><div class="line"></div></div>
+    <div class="shead"><div class="kcart"><span>دعوة محبّة</span></div><h2 class="shiny">ليس إعلان... بل إذعان</h2><div class="line"></div></div>
     <p class="invite-lead">أهلًا بك في مواكبِ المحبّة... حيثُ تُقبِلُ القلوبُ على آلِ البيتِ وأولياءِ الله، فتُشرِقُ سكينةً ونورًا.<br>تعالَ معنا... فالدعوةُ دعوةُ حُبٍّ، والرحلةُ رحلةُ قلبٍ قبلَ أن تكونَ رحلةَ طريق.</p>
     <p class="poem">
       رحلةُ النورِ... كلُّها سرور. رحلةُ الرِّحابِ لجميعِ الأحباب.<br>
