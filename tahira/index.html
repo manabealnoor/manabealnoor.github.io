@@ -70,6 +70,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,22,48,.92);backdrop-f
 .hero .tag{max-width:620px;margin:16px auto 0;font-size:15px;opacity:.9;line-height:2}
 .hero-band{max-width:600px;margin:16px auto 2px;padding:11px 22px;border:1px solid rgba(216,185,104,.5);border-radius:16px;background:linear-gradient(180deg,rgba(216,185,104,.1),rgba(216,185,104,.03));font-family:var(--serif);font-weight:700;font-size:clamp(15.5px,3.8vw,21px);line-height:2;animation:bandglow 3.2s ease-in-out infinite}
 @keyframes bandglow{0%,100%{box-shadow:0 0 0 1px rgba(216,185,104,.2),0 0 10px rgba(216,185,104,.12)}50%{box-shadow:0 0 0 1px var(--gold),0 0 28px rgba(216,185,104,.4)}}
+.hijri{display:inline-block;margin:13px auto 0;padding:5px 16px;border:1px solid rgba(216,185,104,.45);border-radius:999px;background:rgba(216,185,104,.08);color:var(--gold2);font-family:var(--serif);font-size:clamp(13px,3.3vw,16px);letter-spacing:.3px}
 .ornwrap{margin:22px auto 6px;text-align:center}
 .ostar{display:block;font-size:24px;color:var(--gold2);margin-bottom:10px;animation:starpulse 2.4s ease-in-out infinite}
 @keyframes starpulse{0%,100%{text-shadow:0 0 4px rgba(216,185,104,.3);transform:scale(1)}50%{text-shadow:0 0 18px rgba(238,215,154,.95),0 0 32px rgba(216,185,104,.55);transform:scale(1.14)}}
@@ -317,6 +318,7 @@ header{background:rgba(6,40,29,.93) !important}
   </div>
   <h1>الطاهرة البتول</h1>
   <div class="sub" id="c-heroSub">شركة سياحية... للرحلات الدينية</div>
+  <div class="hijri" id="hijri"></div>
   <div class="hero-band"><span class="shiny" id="c-heroBand">ساداتُ آلِ البيتِ الطيِّبينَ الطاهرينَ... وأصحابُ العباءةِ الدُّرُّ المَيامينُ</span></div>
   <div class="ornwrap">
     <span class="ostar" aria-hidden="true">۞</span>
@@ -559,6 +561,7 @@ function sendWA(e){e.preventDefault();var f=e.target;var msg='السلام عل�
   var b=document.getElementById('senter');
   if(b)b.onclick=function(){tryPlay();var sp=document.getElementById('splash');if(sp){sp.classList.add('hide');setTimeout(function(){sp.style.display='none';},800);}};
 })();
+(function(){try{var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());if(!/هـ|AH/.test(h))h+=' هـ';var e=document.getElementById('hijri');if(e)e.textContent='🌙 '+h;}catch(err){}})();
 document.getElementById('trip-wa').onclick=function(){var ti=(document.getElementById('c-title')||{}).textContent||'رحلة النصف من شعبان';var msg='السلام عليكم 🌙 أرغب في حجز «'+ti+'» مع الطاهرة البتول. برجاء إفادتي بالسعر وتفاصيل الحجز.';window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');};
 
 var firebaseConfig={apiKey:"AIzaSyBkOhIqwfVc6zDv4Q1iqwfSFrVcmdZFumc",authDomain:"tahira-batoul.firebaseapp.com",projectId:"tahira-batoul",storageBucket:"tahira-batoul.firebasestorage.app",messagingSenderId:"591296738468",appId:"1:591296738468:web:6434c7ba78b10683c7e231"};
