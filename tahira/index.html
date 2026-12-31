@@ -104,8 +104,8 @@ section{padding:56px 0}
 .shiny{background:linear-gradient(100deg,#d8a93a 0%,#e8c45e 32%,#fffbe8 50%,#e8c45e 68%,#d8a93a 100%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 14px rgba(238,215,154,.6));animation:shimmer 3s ease-in-out infinite alternate}
 /* dazzling shimmer on light bg (gold -> bright gold -> gold) */
 .shinyd{background:linear-gradient(100deg,#9a7a2e 0%,#9a7a2e 36%,#f2d273 50%,#9a7a2e 64%,#9a7a2e 100%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 6px rgba(184,146,63,.4));animation:shimmer 3.2s ease-in-out infinite alternate}
-.shead .k.shinyd{font-size:clamp(18px,4.4vw,24px);font-weight:800;letter-spacing:2px}
-.sline{font-family:var(--serif);font-size:clamp(21px,4.8vw,29px);font-weight:700;color:var(--gold-deep);margin:10px auto 2px;line-height:1.7;text-shadow:0 1px 1px rgba(255,255,255,.45)}
+.shead .k.shinyd{font-size:clamp(22px,5.2vw,30px);font-weight:800;letter-spacing:2px}
+.sline{font-family:var(--serif);font-size:clamp(22px,5vw,31px);font-weight:800;margin:10px auto 2px;line-height:1.7;background:linear-gradient(100deg,#b8923f 0%,#b8923f 36%,#fff6da 50%,#b8923f 64%,#b8923f 100%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 9px rgba(238,215,154,.5));animation:shimmer 3s ease-in-out infinite alternate}
 .invite .sline{color:var(--gold2);text-shadow:0 0 14px rgba(216,185,104,.4)}
 .invite-lead{max-width:640px;margin:0 auto 6px;text-align:center;font-family:var(--serif);font-size:clamp(19px,3.7vw,24px);line-height:2.2;color:var(--gold2)}
 
@@ -115,7 +115,7 @@ section{padding:56px 0}
 .invite .shead .k{color:var(--gold)}
 .invite .poem{max-width:720px;margin:0 auto;text-align:center;font-family:var(--serif);font-size:clamp(19px,3.4vw,23px);line-height:2.3;color:var(--cream)}
 .invite .poem b{color:var(--gold2);font-weight:400}
-.aya{max-width:760px;margin:30px auto 0;background:linear-gradient(180deg,rgba(216,185,104,.09),rgba(216,185,104,.03));border:1px solid var(--line);border-radius:18px;padding:26px 24px;text-align:center}
+.aya{max-width:760px;margin:30px auto 0;background:linear-gradient(180deg,rgba(216,185,104,.11),rgba(216,185,104,.04));border:1px solid var(--gold);border-radius:18px;padding:26px 24px;text-align:center;position:relative;animation:cardglow 3.4s ease-in-out infinite}
 .aya p{font-family:var(--serif);font-size:clamp(20px,3.8vw,25px);color:var(--gold2);line-height:2.4}
 .aya cite{display:block;margin-top:10px;font-family:var(--sans);font-size:14.5px;color:var(--cream);opacity:.8;font-style:normal}
 .glowcard{border-color:var(--gold);animation:cardglow 3.2s ease-in-out infinite}
@@ -280,10 +280,22 @@ header{background:rgba(6,40,29,.93) !important}
 @keyframes kcglow{0%,100%{filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)) drop-shadow(0 0 10px rgba(216,185,104,.22))}50%{filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)) drop-shadow(0 0 24px rgba(238,215,154,.55))}}
 .kcart span{font-family:var(--serif);font-weight:800;font-size:clamp(19px,4.7vw,25px);line-height:1.15;color:#06281d;letter-spacing:.5px}
 /* traveling light along button edges */
-.btn,.nav .book{position:relative;overflow:visible}
-.edgelight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.75))}
-.edgelight .run{animation:endash 2.6s linear infinite}
-.btn>*,.nav .book>*{position:relative;z-index:1}
+
+/* ===== revolving edge light (reliable, hugs the element) ===== */
+@property --lit{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes litspin{to{--lit:360deg}}
+.btn,.nav .book,.aya,.triphead{position:relative}
+.btn::after,.nav .book::after,.aya::after,.triphead::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--lit),transparent 0 66%,#ffffff 78%,#ffe7a0 86%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 3px rgba(255,255,255,.5));animation:litspin 3.6s linear infinite;z-index:4}
+/* ornament stars around headings */
+.o{color:var(--gold2);font-size:.62em;line-height:1;display:inline-block;animation:starpulse 2.6s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(238,215,154,.5));vertical-align:middle}
+/* دعوة محبة enlarged */
+.k.dawa{display:inline-flex;align-items:center;justify-content:center;gap:.45em;font-size:clamp(23px,5.6vw,32px);font-weight:800;letter-spacing:0}
+/* premium trip heading card */
+.triphead{max-width:700px;margin:0 auto 26px;text-align:center;padding:22px 20px 24px;border-radius:22px;overflow:hidden;background:radial-gradient(130% 130% at 50% 0,var(--navy3),var(--navy) 72%);border:1.5px solid var(--gold);box-shadow:0 14px 34px rgba(10,40,29,.4),0 0 24px rgba(216,185,104,.22)}
+.triphead .crown{font-size:28px;line-height:1;filter:drop-shadow(0 0 9px rgba(238,215,154,.6))}
+.triphead .k{color:var(--gold);font-weight:800;font-size:15px;letter-spacing:3px;margin-top:8px}
+.triphead h2{color:var(--gold2);font-family:var(--serif);font-size:clamp(31px,7.6vw,48px);margin-top:4px;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.triphead .line{margin:14px auto 0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.0/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.0/firebase-firestore-compat.js"></script>
@@ -336,7 +348,7 @@ header{background:rgba(6,40,29,.93) !important}
     <img class="logo" src="assets/logo.png" alt="شعار الطاهرة البتول">
     <span class="shine" aria-hidden="true"></span>
   </div>
-  <h1>الطاهرة البتول</h1>
+  <h1><span class="o">۞</span> الطاهرة البتول <span class="o">۞</span></h1>
   <div class="sub" id="c-heroSub">شركة سياحية... للرحلات الدينية</div>
   <div class="hijri" id="hijri"></div>
   <div class="hero-band"><span class="shiny" id="c-heroBand">ساداتُ آلِ البيتِ الطيِّبينَ الطاهرينَ... وأصحابُ العباءةِ الدُّرُّ المَيامينُ</span></div>
@@ -366,7 +378,7 @@ header{background:rgba(6,40,29,.93) !important}
 <!-- INVITATION -->
 <section class="invite stars">
   <div class="wrap">
-    <div class="shead"><div class="k">دعوة محبّة</div><h2 class="shiny">ليس إعلان... بل إذعان</h2><div class="line"></div></div>
+    <div class="shead"><div class="k dawa"><span class="o">۞</span><span class="shiny">دعوة محبّة</span><span class="o">۞</span></div><h2 class="shiny">ليس إعلان... بل إذعان</h2><div class="line"></div></div>
     <p class="invite-lead">أهلًا بك في مواكبِ المحبّة... حيثُ تُقبِلُ القلوبُ على آلِ البيتِ وأولياءِ الله، فتُشرِقُ سكينةً ونورًا.<br>تعالَ معنا... فالدعوةُ دعوةُ حُبٍّ، والرحلةُ رحلةُ قلبٍ قبلَ أن تكونَ رحلةَ طريق.</p>
     <p class="poem">
       رحلةُ النورِ... كلُّها سرور. رحلةُ الرِّحابِ لجميعِ الأحباب.<br>
@@ -412,22 +424,22 @@ header{background:rgba(6,40,29,.93) !important}
 
 <!-- FEATURES -->
 <section class="wrap">
-  <div class="shead"><div class="k shinyd">لماذا نحن</div><p class="sline">تشريفٌ وتكليف... من اللهِ اللطيف</p><h2>رحلةٌ تليقُ بالمحبّين</h2><div class="line"></div></div>
+  <div class="shead"><div class="k shinyd">لماذا نحن</div><p class="sline">تشريفٌ وتكليف... من اللهِ اللطيف</p><h2><span class="o">۞</span> رحلةٌ تليقُ بالمحبّين <span class="o">۞</span></h2><div class="line"></div></div>
   <div class="feats">
     <div class="feat">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/></svg></div>
       <h3>إقامة فاخرة</h3><p>في ساحاتٍ خاصة ومكانٍ مخصّص للسيدات</p>
     </div>
     <div class="feat">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3v18M4 8h7a0 0 0 0 1 0 0 4 4 0 0 1-4 4H4"/><path d="M18 3c-2 2-2 6 0 8M18 11v10"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="5.3"/><path d="M4.6 3v4.4M6.6 3v4.4M4.6 7.4h2M5.6 7.4V21"/><path d="M19 3c-1.4 1.2-2 3.8-2 6.2h2V21"/></svg></div>
       <h3>وجباتٌ كاملة</h3><p>فطار وغداء وعشاء ومشروبات طوال الرحلة</p>
     </div>
     <div class="feat">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></div>
       <h3>منشدٌ طوال الطريق</h3><p>حضراتُ الذكر والمديح تُؤنس الرحلة</p>
     </div>
     <div class="feat">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2 5 5 .5-3.8 3.4 1.2 5.1L12 18l-4.6 3 1.2-5.1L4.8 7.5 10 7z"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21v-7M19 21v-7"/><path d="M5 14c0-2.4 2-3 2-5.6M19 14c0-2.4-2-3-2-5.6"/><path d="M7 21v-6a5 5 0 0 1 10 0v6"/><path d="M12 3.6c1.3.9 1.3 2.1 0 3"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/></svg></div>
       <h3>مزاراتُ آل البيت</h3><p>زيارةُ مقاماتِ الأولياء والصالحين</p>
     </div>
     <div class="feat feat-wide">
@@ -441,7 +453,7 @@ header{background:rgba(6,40,29,.93) !important}
 <!-- TRIP -->
 <section class="trips" id="trip">
   <div class="wrap">
-    <div class="shead"><div class="k">الرحلة القادمة</div><h2>رحلة النصف من شعبان</h2><div class="line"></div></div>
+    <div class="triphead"><div class="crown">👑</div><div class="k"><span class="o">۞</span> الرحلة القادمة <span class="o">۞</span></div><h2 class="shiny">رحلة النصف من شعبان</h2><div class="line"></div></div>
     <article class="trip" id="tripcard">
       <div class="top">
         <span class="badge" id="c-badge">رحلة الصعيد وسيدي أبو الحسن الشاذلي</span>
@@ -482,7 +494,7 @@ header{background:rgba(6,40,29,.93) !important}
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
             احجز هذه الرحلة
           </a>
-          <a class="btn btn-ghost" href="tel:+201064345957">اتصل للاستعلام</a>
+          <a class="btn btn-gold" href="tel:+201064345957">اتصل للاستعلام</a>
         </div>
         <p class="note" id="c-note">الحجز بأسبقية التحويل · التحرك من الإسكندرية والقاهرة — للمواعيد تواصل معنا</p>
       </div>
@@ -616,38 +628,7 @@ function applyContent(c){try{
 }catch(e){console.log(e);}})();
 
 </script>
-<script>
-(function(){
- var NS='http://www.w3.org/2000/svg';
- function build(el){
-  var old=el.querySelector(':scope > .edgelight'); if(old) old.remove();
-  var w=Math.round(el.offsetWidth), ht=Math.round(el.offsetHeight);
-  if(!w||!ht) return;
-  var rx=ht/2, ins=2;
-  var svg=document.createElementNS(NS,'svg');
-  svg.setAttribute('class','edgelight');
-  svg.setAttribute('viewBox','0 0 '+w+' '+ht);
-  svg.setAttribute('preserveAspectRatio','none');
-  function rect(run,sw,col,dash){
-   var r=document.createElementNS(NS,'rect');
-   r.setAttribute('x',ins); r.setAttribute('y',ins);
-   r.setAttribute('width',w-2*ins); r.setAttribute('height',ht-2*ins);
-   r.setAttribute('rx',Math.max(1,rx-ins)); r.setAttribute('ry',Math.max(1,rx-ins));
-   r.setAttribute('fill','none'); r.setAttribute('stroke',col); r.setAttribute('stroke-width',sw);
-   r.setAttribute('vector-effect','non-scaling-stroke');
-   if(dash){ r.setAttribute('class','run'); r.setAttribute('pathLength','100'); r.setAttribute('stroke-linecap','round'); r.setAttribute('stroke-dasharray','16 84'); }
-   return r;
-  }
-  svg.appendChild(rect(false,2,'rgba(255,255,255,.2)',false));
-  svg.appendChild(rect(true,2.6,'#fff',true));
-  el.insertBefore(svg, el.firstChild);
- }
- function all(){ document.querySelectorAll('.btn, .nav .book').forEach(build); }
- if(document.readyState!=='loading') setTimeout(all,60); else document.addEventListener('DOMContentLoaded',function(){setTimeout(all,60);});
- window.addEventListener('load',function(){setTimeout(all,120);});
- var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(all,200);});
-})();
-</script>
+
 
 </body>
 </html>
